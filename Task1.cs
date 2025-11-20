@@ -37,13 +37,13 @@ namespace Task1
       {
         private readonly string[] _winterSummerMonths = 
         { 
-            "December", "January", "February", "June", "July", "August" 
+            "december", "january", "february", "june", "july", "august" 
         };
 
         public IEnumerable<string> GetSeasonMonthsQuery()
         {
             return from month in name_months
-                   where _winterSummerMonths.Contains(month)
+                   where _winterSummerMonths.Contains(month.ToLower())
                    select month;
         }
 
@@ -89,18 +89,35 @@ namespace Task1
                 month.Contains("u", StringComparison.OrdinalIgnoreCase) && month.Length >= 4);
         }
         }
+        /*Дополнительное задание
+        */
+        public class MonthFoundA : Month
+        {
+            public IEnumerable<(string Month, int Count)> CountA()
+            {
+                return from month in name_months
+                    select (month, month.Count(a => char.ToLower(a) == 'a'));
+            }
+        } 
+        
         class Task1
         {
-        static void Task1_Main()
+        static void Main()
         {
             Console.WriteLine("=== LINQ ПРАКТИКА ===\n");
 
             // 1. 
             var lengthFilter = new MonthLengthFilter();
             Console.WriteLine("1. Месяцы с длиной 4:");
+            if (lengthFilter.GetMonthsByLengthQuery(4).Count() > 0)
+            {
             Console.WriteLine($"Запрос: {string.Join(", ", lengthFilter.GetMonthsByLengthQuery(4))}");
             Console.WriteLine($"Методы: {string.Join(", ", lengthFilter.GetMonthsByLengthExtension(4))}\n");
-
+            }
+            else
+            {
+                Console.WriteLine("Таких нет");
+            }
             // 2.
             var seasonFilter = new SeasonMonthFilter();
             Console.WriteLine("2. Летние и зимние месяцы:");
@@ -110,23 +127,34 @@ namespace Task1
             // 3. 
             var sorter = new MonthSorter();
             Console.WriteLine("3. Месяцы в алфавитном порядке:");
+            if (sorter.GetSortedMonthsQuery().Any())
+            {
             Console.WriteLine($"Запрос: {string.Join(", ", sorter.GetSortedMonthsQuery())}");
             Console.WriteLine($"Методы: {string.Join(", ", sorter.GetSortedMonthsExtension())}\n");
-
+            }
+            else{
+                Console.WriteLine("массив пустой");
+            }
             // 4. 
             var counter = new MonthCounter();
             Console.WriteLine("4. Количество месяцев с буквой 'u' и длиной ≥ 4:");
+            if (counter.CountMonthsWithUQuery() != 0){
             Console.WriteLine($"Запрос: {counter.CountMonthsWithUQuery()}");
             Console.WriteLine($"Методы: {counter.CountMonthsWithUExtension()}\n");
-
-            // Демонстрация работы с разными длинами
-            Console.WriteLine("=== ДОПОЛНИТЕЛЬНО ===");
-            for (int i = 3; i <= 8; i++)
-            {
-                var months = lengthFilter.GetMonthsByLengthExtension(i);
-                Console.WriteLine($"Месяцы с длиной {i}: {string.Join(", ", months)}");
             }
-         }
+           
+            else {
+                Console.WriteLine("Таких слов нет");
+            }
+            // ДОП
+            var counterA = new MonthFoundA();
+            Console.WriteLine("=== ДОПОЛНИТЕЛЬНО ===");
+            foreach (var (month, count) in counterA.CountA())
+            {
+                Console.WriteLine($"  {month}: {count} букв(ы) 'a'");
+            }
+         
+        }
         }
 
 
