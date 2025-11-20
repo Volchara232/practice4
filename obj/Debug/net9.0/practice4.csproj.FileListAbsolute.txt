@@ -1,0 +1,15 @@
+/home/user/code/proga3/practice4/bin/Debug/net9.0/practice4
+/home/user/code/proga3/practice4/bin/Debug/net9.0/practice4.deps.json
+/home/user/code/proga3/practice4/bin/Debug/net9.0/practice4.runtimeconfig.json
+/home/user/code/proga3/practice4/bin/Debug/net9.0/practice4.dll
+/home/user/code/proga3/practice4/bin/Debug/net9.0/practice4.pdb
+/home/user/code/proga3/practice4/obj/Debug/net9.0/practice4.GeneratedMSBuildEditorConfig.editorconfig
+/home/user/code/proga3/practice4/obj/Debug/net9.0/practice4.AssemblyInfoInputs.cache
+/home/user/code/proga3/practice4/obj/Debug/net9.0/practice4.AssemblyInfo.cs
+/home/user/code/proga3/practice4/obj/Debug/net9.0/practice4.csproj.CoreCompileInputs.cache
+/home/user/code/proga3/practice4/obj/Debug/net9.0/practice4.sourcelink.json
+/home/user/code/proga3/practice4/obj/Debug/net9.0/practice4.dll
+/home/user/code/proga3/practice4/obj/Debug/net9.0/refint/practice4.dll
+/home/user/code/proga3/practice4/obj/Debug/net9.0/practice4.pdb
+/home/user/code/proga3/practice4/obj/Debug/net9.0/practice4.genruntimeconfig.cache
+/home/user/code/proga3/practice4/obj/Debug/net9.0/ref/practice4.dll

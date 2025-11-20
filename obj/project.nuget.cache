@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "rcRH+g+qix4=",
+  "success": true,
+  "projectFilePath": "/home/user/code/proga3/practice4/practice4.csproj",
+  "expectedPackageFiles": [
+    "/home/user/.nuget/packages/microsoft.aspnetcore.app.ref/9.0.9/microsoft.aspnetcore.app.ref.9.0.9.nupkg.sha512"
+  ],
+  "logs": []
+}
